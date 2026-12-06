@@ -27,7 +27,10 @@
 
 # Intro
 
-App Store Connect Notifier is a node.js app that fetches your app and build info directly from App Store Connect and posts changes in Slack as a bot. Since App Store Connect doesn't provide event webhooks (yet), these scripts use polling with the help of _fastlane_'s [Spaceship](https://github.com/fastlane/fastlane/tree/master/spaceship).
+App Store Connect Notifier is a node.js app that fetches your app and build info directly from App Store Connect and posts changes in Slack as a bot. It polls App Store Connect with the help of _fastlane_'s [Spaceship](https://github.com/fastlane/fastlane/tree/master/spaceship), because it was built before App Store Connect had webhooks.
+
+> [!NOTE]
+> App Store Connect has offered native webhooks since WWDC25. For iOS-only alerts that you host yourself, relaying those webhooks to Slack is now simpler than polling. For a hosted service that also covers Google Play and TestFlight, and posts to Slack, Discord, GitHub Actions, Claude Routines or custom webhooks, see [Statused](https://statused.com/?ref=app-store-connect-notifier&utm_source=app-store-connect-notifier&utm_content=readme-intro).
 
 # Preview
 
@@ -57,7 +60,7 @@ You can use the SaaS version of this app, which evolved from this project, but e
 
 Forget about _"When did release v2.1.3 go live again?"_ and _"Is the app ready to be tested yet?"_
 
-Statused monitors App Store Connect and Google Play Store and sends you notifications about the status of your app release progress directly on Slack.
+Statused monitors App Store Connect and Google Play Store and sends you notifications about the status of your app release progress on Slack, Discord, GitHub Actions, Claude Routines or custom webhooks.
 
 Learn more: [statused.com](https://statused.com/?ref=app-store-connect-notifier&?utm_source=app-store-connect-notifier&?utm_content=readme-saas)
 
@@ -216,9 +219,9 @@ Heroku does something called _Dyno cycling_ [at least once a day](https://devcen
 
 # Vision
 
-The long-term goal of this project is to retire itself once App Store Connect finally starts supporting webhooks.
+The long-term goal of this project was to retire itself once App Store Connect started supporting webhooks. Apple added App Store Connect webhooks at WWDC25, so new iOS-only setups should start from those webhooks instead of polling.
 
-Once the App Store Connect APIs support webhooks, if a 3rd party app is still needed to receive those webhooks and post to Slack (i.e. if Apple doesn't provide one), then this project will be updated to provide those features as well.
+This project stays available for existing setups.
 
 # Credits
 
