@@ -1,4 +1,4 @@
-FROM timbru31/ruby-node:3.1
+FROM timbru31/ruby-node:4.0-26
 
 WORKDIR /app
 
