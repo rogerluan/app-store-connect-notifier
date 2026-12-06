@@ -6,12 +6,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: "14.x"
+          node-version: "26.x"
       - uses: ruby/setup-ruby@v1
-      - run: gem install bundler:2.1.4
-      - run: bundle install
-      - run: npm install
+        with:
+          bundler-cache: true
+      - run: npm ci
       - run: npm run lint

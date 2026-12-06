@@ -9,35 +9,35 @@ require "json"
 
 # Constants
 def bundle_ids
-  ENV["BUNDLE_IDENTIFIERS"]
+  ENV.fetch("BUNDLE_IDENTIFIERS", nil)
 end
 
 def itc_username
-  ENV["ITC_USERNAME"]
+  ENV.fetch("ITC_USERNAME", nil)
 end
 
 def itc_password
-  ENV["ITC_PASSWORD"]
+  ENV.fetch("ITC_PASSWORD", nil)
 end
 
 def spaceship_connect_api_key_id
-  ENV["SPACESHIP_CONNECT_API_KEY_ID"]
+  ENV.fetch("SPACESHIP_CONNECT_API_KEY_ID", nil)
 end
 
 def spaceship_connect_api_issuer_id
-  ENV["SPACESHIP_CONNECT_API_ISSUER_ID"]
+  ENV.fetch("SPACESHIP_CONNECT_API_ISSUER_ID", nil)
 end
 
 def spaceship_connect_api_key
-  ENV["SPACESHIP_CONNECT_API_KEY"]
+  ENV.fetch("SPACESHIP_CONNECT_API_KEY", nil)
 end
 
-def uses_app_store_connect_auth_token
+def uses_app_store_connect_auth_token?
   !spaceship_connect_api_key_id.nil? && !spaceship_connect_api_issuer_id.nil? && !spaceship_connect_api_key.nil?
 end
 
-def uses_app_store_connect_auth_credentials
-  !uses_app_store_connect_auth_token && !itc_username.nil?
+def uses_app_store_connect_auth_credentials?
+  !uses_app_store_connect_auth_token? && !itc_username.nil?
 end
 
 def itc_team_id_array
@@ -49,7 +49,7 @@ def number_of_builds
   (ENV["NUMBER_OF_BUILDS"] || 1).to_i
 end
 
-unless uses_app_store_connect_auth_token || uses_app_store_connect_auth_credentials
+unless uses_app_store_connect_auth_token? || uses_app_store_connect_auth_credentials?
   puts "Couldn't find valid authentication token or credentials."
   exit
 end
@@ -57,7 +57,7 @@ end
 def get_version_info(app)
   latest_version_info = app.get_latest_app_store_version(platform: Spaceship::ConnectAPI::Platform::IOS)
   # FIXME: Analyze how to read the store icon. See https://github.com/fastlane/fastlane/issues/17370 for more info.
-  if uses_app_store_connect_auth_credentials
+  if uses_app_store_connect_auth_credentials?
     icon_url = latest_version_info.store_icon["templateUrl"]
     icon_url["{w}"] = "340"
     icon_url["{h}"] = "340"
@@ -100,7 +100,7 @@ def get_app_version_from(bundle_ids)
   end
 end
 
-if uses_app_store_connect_auth_token
+if uses_app_store_connect_auth_token?
   Spaceship::ConnectAPI.auth(key_id: spaceship_connect_api_key_id, issuer_id: spaceship_connect_api_issuer_id, key: spaceship_connect_api_key)
 else
   Spaceship::ConnectAPI.login(itc_username, itc_password)
@@ -111,7 +111,7 @@ versions = []
 
 # Add for the team_ids
 # Test if itc_team doesnt exists
-if itc_team_id_array.length.zero?
+if itc_team_id_array.empty?
   versions += get_app_version_from(bundle_ids)
 else
   itc_team_id_array.each do |itc_team_id|
